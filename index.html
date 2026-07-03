@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список</title>
+    <style>
+        .spis {
+            display: flex;
+            gap: 8px;
+        }
+
+        .spis button {
+            cursor: pointer;
+        }
+
+        .span {
+            cursor: pointer;
+        }
+       
+    </style>
+</head>
+<body>
+
+    <div id="app" >
+        
+        <h1>{{title}}</h1>
+        <div class="spis">
+            <input type="text" v-model="todoItem">
+            <button @click="handleAdd"> Добавить</button>
+        </div>
+        
+        <ul v-if="todoArr.length > 0">
+            <li v-for="(todo, index) in todoArr" :key="index">
+                {{ todo }} <button @click="handleRemove(index)" class="span">x</button>
+            </li>
+        </ul>
+
+        <div v-else>
+            <p>В списке пока нет дел.</p>
+        </div>
+    
+    </div>
+
+    <script src="https://unpkg.com/vue@3"></script>
+
+    <script>
+        const {createApp} = Vue
+
+        createApp({
+            data(){
+                return{
+                    title: 'Список дел',
+                    todoItem : ' ',
+                    todoArr:[]
+                }
+            },
+            methods:{
+                handleAdd(){
+                    if(this.todoItem == ''){
+                        alert('enter a todo item ')
+                    }else{
+                        this.todoArr.push(this.todoItem)
+                        this.todoItem = ''
+                    }
+                },
+                handleRemove(value){
+                this.todoArr.splice(value, 1)
+            }
+            }
+            
+        }) 
+        .mount('#app')       
+    </script>
+</body>
+</html>
